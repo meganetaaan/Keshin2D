@@ -1,0 +1,156 @@
+[
+  {
+    "id": "faceBase",
+    "role": "faceBase",
+    "file": "faceBase.png",
+    "x": 459,
+    "y": 197,
+    "w": 399,
+    "h": 480,
+    "z": 20,
+    "pivot": [
+      658,
+      532
+    ]
+  },
+  {
+    "id": "body",
+    "role": "body",
+    "file": "body.png",
+    "x": 229,
+    "y": 616,
+    "w": 848,
+    "h": 554,
+    "z": 0,
+    "pivot": [
+      658,
+      718
+    ]
+  },
+  {
+    "id": "hairBack",
+    "role": "hairBack",
+    "file": "hairBack.png",
+    "x": 320,
+    "y": 118,
+    "w": 669,
+    "h": 556,
+    "z": 10,
+    "pivot": [
+      658,
+      215
+    ]
+  },
+  {
+    "id": "hairL",
+    "role": "hairL",
+    "file": "hairL.png",
+    "x": 419,
+    "y": 184,
+    "w": 188,
+    "h": 413,
+    "z": 50,
+    "pivot": [
+      580,
+      190
+    ]
+  },
+  {
+    "id": "hairR",
+    "role": "hairR",
+    "file": "hairR.png",
+    "x": 737,
+    "y": 184,
+    "w": 152,
+    "h": 407,
+    "z": 51,
+    "pivot": [
+      756,
+      190
+    ]
+  },
+  {
+    "id": "hairFringeL",
+    "role": "hairFringeL",
+    "file": "hairFringeL.png",
+    "x": 492,
+    "y": 175,
+    "w": 201,
+    "h": 364,
+    "z": 52,
+    "pivot": [
+      658,
+      191
+    ]
+  },
+  {
+    "id": "hairFringeR",
+    "role": "hairFringeR",
+    "file": "hairFringeR.png",
+    "x": 674,
+    "y": 174,
+    "w": 169,
+    "h": 358,
+    "z": 53,
+    "pivot": [
+      701,
+      190
+    ]
+  },
+  {
+    "id": "hairFringeC",
+    "role": "hairFringeC",
+    "file": "hairFringeC.png",
+    "x": 570,
+    "y": 174,
+    "w": 160,
+    "h": 296,
+    "z": 54,
+    "pivot": [
+      680,
+      192
+    ]
+  },
+  {
+    "id": "hairAhoge",
+    "role": "hairAhoge",
+    "file": "hairAhoge.png",
+    "x": 554,
+    "y": 58,
+    "w": 167,
+    "h": 125,
+    "z": 55,
+    "pivot": [
+      686,
+      163
+    ]
+  },
+  {
+    "id": "browL",
+    "role": "browL",
+    "file": "browL.png",
+    "x": 513,
+    "y": 389,
+    "w": 108,
+    "h": 18,
+    "z": 60,
+    "pivot": [
+      570,
+      396
+    ]
+  },
+  {
+    "id": "browR",
+    "role": "browR",
+    "file": "browR.png",
+    "x": 696,
+    "y": 389,
+    "w": 108,
+    "h": 18,
+    "z": 60,
+    "pivot": [
+      749,
+      396
+    ]
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "glasses",
+    "file": "glasses.png",
+    "x": 479,
+    "y": 430,
+    "w": 359,
+    "h": 128,
+    "role": "glasses"
+  },
+  {
+    "id": "eyeWhiteR",
+    "file": "eyeWhiteR.png",
+    "x": 701,
+    "y": 449,
+    "w": 97,
+    "h": 71,
+    "role": "eyeWhite"
+  },
+  {
+    "id": "irisR",
+    "file": "irisR.png",
+    "x": 713,
+    "y": 444,
+    "w": 65,
+    "h": 76,
+    "role": "iris"
+  },
+  {
+    "id": "lowerLashR",
+    "file": "lowerLashR.png",
+    "x": 705,
+    "y": 492,
+    "w": 84,
+    "h": 31,
+    "role": "lowerLash"
+  },
+  {
+    "id": "upperLashR",
+    "file": "upperLashR.png",
+    "x": 702,
+    "y": 435,
+    "w": 114,
+    "h": 72,
+    "role": "upperLash"
+  },
+  {
+    "id": "creaseR",
+    "file": "creaseR.png",
+    "x": 701,
+    "y": 432,
+    "w": 89,
+    "h": 23,
+    "role": "crease"
+  },
+  {
+    "id": "closedR",
+    "file": "closedR.png",
+    "x": 701,
+    "y": 474,
+    "w": 116,
+    "h": 33,
+    "role": "closed"
+  },
+  {
+    "id": "smileClosedR",
+    "file": "smileClosedR.png",
+    "x": 700,
+    "y": 467,
+    "w": 116,
+    "h": 30,
+    "role": "smileClosed"
+  },
+  {
+    "id": "smileNarrowR",
+    "file": "smileNarrowR.png",
+    "x": 700,
+    "y": 456,
+    "w": 116,
+    "h": 34,
+    "role": "smileNarrow"
+  },
+  {
+    "id": "eyeWhiteL",
+    "file": "eyeWhiteL.png",
+    "x": 520,
+    "y": 449,
+    "w": 97,
+    "h": 71,
+    "role": "eyeWhite"
+  },
+  {
+    "id": "irisL",
+    "file": "irisL.png",
+    "x": 539,
+    "y": 444,
+    "w": 66,
+    "h": 76,
+    "role": "iris"
+  },
+  {
+    "id": "lowerLashL",
+    "file": "lowerLashL.png",
+    "x": 529,
+    "y": 492,
+    "w": 83,
+    "h": 31,
+    "role": "lowerLash"
+  },
+  {
+    "id": "upperLashL",
+    "file": "upperLashL.png",
+    "x": 501,
+    "y": 435,
+    "w": 114,
+    "h": 72,
+    "role": "upperLash"
+  },
+  {
+    "id": "creaseL",
+    "file": "creaseL.png",
+    "x": 526,
+    "y": 432,
+    "w": 90,
+    "h": 23,
+    "role": "crease"
+  },
+  {
+    "id": "closedL",
+    "file": "closedL.png",
+    "x": 500,
+    "y": 474,
+    "w": 116,
+    "h": 33,
+    "role": "closed"
+  },
+  {
+    "id": "smileClosedL",
+    "file": "smileClosedL.png",
+    "x": 502,
+    "y": 467,
+    "w": 116,
+    "h": 30,
+    "role": "smileClosed"
+  },
+  {
+    "id": "smileNarrowL",
+    "file": "smileNarrowL.png",
+    "x": 501,
+    "y": 456,
+    "w": 117,
+    "h": 34,
+    "role": "smileNarrow"
+  },
+  {
+    "id": "mouthClosed",
+    "file": "mouthClosed.png",
+    "x": 625,
+    "y": 593,
+    "w": 68,
+    "h": 14,
+    "role": "mouthClosed"
+  },
+  {
+    "id": "mouthOpen",
+    "file": "mouthOpen.png",
+    "x": 633,
+    "y": 585,
+    "w": 52,
+    "h": 33,
+    "role": "mouthOpen"
+  },
+  {
+    "id": "mouthSmall",
+    "file": "mouthSmall.png",
+    "x": 640,
+    "y": 593,
+    "w": 38,
+    "h": 16,
+    "role": "mouthSmall"
+  },
+  {
+    "id": "mouthSmile",
+    "file": "mouthSmile.png",
+    "x": 623,
+    "y": 586,
+    "w": 71,
+    "h": 29,
+    "role": "mouthSmile"
+  },
+  {
+    "id": "mouthFrown",
+    "file": "mouthFrown.png",
+    "x": 633,
+    "y": 591,
+    "w": 52,
+    "h": 17,
+    "role": "mouthFrown"
+  },
+  {
+    "id": "mouthWink",
+    "file": "mouthWink.png",
+    "x": 628,
+    "y": 587,
+    "w": 62,
+    "h": 20,
+    "role": "mouthWink"
+  },
+  {
+    "id": "mouthRound",
+    "file": "mouthRound.png",
+    "x": 645,
+    "y": 583,
+    "w": 28,
+    "h": 34,
+    "role": "mouthRound"
+  }
+]

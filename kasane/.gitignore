@@ -1,0 +1,10 @@
+/*
+!/.gitignore
+!/delivery/
+!/Kasane-Keshin2D.zip
+!/capture-expressions.mjs
+!/capture-kasane.mjs
+!/compare-smile.py
+!/pack-kasane.py
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+{
+  "generator": "Codex image_gen.imagegen",
+  "references": [
+    "reference.jpg",
+    "../reference.png"
+  ],
+  "prompt": "prompt.txt",
+  "transparent_background": true,
+  "generated": "robot.png",
+  "generated_sha256": "d344b0897f3ea70b0618a1d1c1605cd3f7f8bdca40ba6ae91f841df2355e461d",
+  "processed": "../../models/kasane/parts/stackchan.png",
+  "processed_sha256": "5e16435445060baf36acc4a767834c29430ca09d8110fc1654212425f9e27ad7",
+  "model_and_seed": "Tool defaults; model ID and seed were not exposed."
+}
