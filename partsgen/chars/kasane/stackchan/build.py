@@ -10,29 +10,42 @@ SCALE = 4
 DISPLAY = (242, 243, 241)
 
 
-def joint(sprite):
-    width, height = sprite.size
-    seam = [(0,133),(25,133),(29,129),(33,129),(37,128),(44,122),
-            (48,121),(77,119),(100,117),(117,115),(119,115),
-            (119,125),(124,125),(158,126)]
-    mask = Image.new("L",(width*SCALE,height*SCALE))
-    polygon = [(0,0),(width*SCALE,0)] + [(x*SCALE,y*SCALE) for x,y in reversed(seam)]
-    ImageDraw.Draw(mask).polygon(polygon,fill=255)
-    mask = mask.resize(sprite.size, Image.Resampling.LANCZOS)
-    alpha = sprite.getchannel("A")
-    head = sprite.copy()
-    head.putalpha(ImageChops.multiply(alpha,mask))
-    base = sprite.copy()
-    base.putalpha(ImageChops.subtract(alpha,head.getchannel("A")))
-    backing = Image.new("RGBA",sprite.size)
-    pen = ImageDraw.Draw(backing)
-    for x in range(30,118):
-        border=next((y for y in range(108,135) if mask.getpixel((x,y))<128),131)
-        r,g,b,_=sprite.getpixel((x,border+3))
-        pen.line((x,border-9,x,border+1),fill=(r,g,b,255))
-    backing.alpha_composite(base)
-    backing.save(PARTS/"robotBase.png")
-    head.save(PARTS/"robotHead.png")
+# Traces on the 3x detail of the approved style key at (225, 640).
+HEAD = [
+    (51,278),(54,260),(60,245),(69,231),(152,136),(171,117),(189,108),
+    (207,103),(234,100),(454,94),(484,95),(502,100),(519,110),(532,123),
+    (542,139),(549,158),(594,399),(597,424),(595,443),(588,459),(575,474),
+    (554,492),(531,507),(506,516),(481,522),(456,524),(455,508),(390,510),
+    (300,514),(251,518),(228,525),(218,531),(211,549),(184,553),(149,553),
+    (129,549),(113,542),(100,532),(91,518),(84,502),(54,316)
+]
+BASE = [
+    (207,527),(227,518),(251,511),(456,501),(461,505),(461,560),
+    (489,569),(516,579),(525,588),(527,636),(524,648),(518,654),
+    (402,662),(375,661),(368,665),(246,675),(151,647),(141,639),
+    (137,630),(137,581),(140,573),(147,566),(158,562),(206,556)
+]
+
+
+def registered_parts():
+    with Image.open(HERE.parent / "style" / "chiwa-style-key.png") as key:
+        detail = key.crop((225,640,445,890)).convert("RGBA").resize((660,750), Image.Resampling.BICUBIC)
+
+    def cut(outline):
+        mask = Image.new("L", detail.size)
+        ImageDraw.Draw(mask).polygon(outline, fill=255)
+        part = detail.copy()
+        part.putalpha(ImageChops.multiply(detail.getchannel("A"), mask))
+        return part
+
+    head = cut(HEAD)
+    base = cut(BASE)
+    neck = Image.new("RGBA", detail.size)
+    ImageDraw.Draw(neck).polygon([(210,491),(455,477),(456,516),(217,539),(210,548)],
+                                fill=(184,165,168,255),outline=(37,28,32,255),width=7)
+    neck.alpha_composite(base)
+    box = (49,90,602,678)
+    return tuple(part.crop(box).resize((WIDTH,170),Image.Resampling.LANCZOS) for part in (head,neck))
 
 
 def display_patch(sprite, name):
@@ -89,15 +102,11 @@ def display_patch(sprite, name):
 
 
 def build():
-    with Image.open(HERE / "robot.png") as original:
-        robot = original.convert("RGBA")
-    alpha = robot.getchannel("A")
-    left, top, right, bottom = alpha.point(lambda value: 255 if value >= 128 else 0).getbbox()
-    robot = robot.crop((left - 3, top - 3, right + 3, bottom + 3))
-    height = round(WIDTH * robot.height / robot.width)
-    sprite = robot.resize((WIDTH, height), Image.Resampling.LANCZOS)
+    head, base = registered_parts()
+    head.save(PARTS/"robotHead.png")
+    base.save(PARTS/"robotBase.png")
+    sprite = Image.alpha_composite(base,head)
     sprite.save(PARTS/"stackchan.png")
-    joint(sprite)
     for name in ("Smile","Surprise","Worried","Wink"):
         display_patch(sprite,name)
 

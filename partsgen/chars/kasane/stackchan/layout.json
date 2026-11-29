@@ -2,15 +2,15 @@
   {
     "id": "shoulderShadow",
     "file": "shoulderShadow.png",
-    "x": 339,
+    "x": 344,
     "y": 805,
-    "w": 123,
+    "w": 115,
     "h": 29
   },
   {
     "id": "robotBase",
     "file": "robotBase.png",
-    "x": 314,
+    "x": 311,
     "y": 653,
     "w": 158,
     "h": 170
@@ -18,7 +18,7 @@
   {
     "id": "robotHead",
     "file": "robotHead.png",
-    "x": 314,
+    "x": 311,
     "y": 653,
     "w": 158,
     "h": 170
@@ -26,7 +26,7 @@
   {
     "id": "robotSmile",
     "file": "robotSmile.png",
-    "x": 314,
+    "x": 311,
     "y": 653,
     "w": 158,
     "h": 170
@@ -34,7 +34,7 @@
   {
     "id": "robotSurprise",
     "file": "robotSurprise.png",
-    "x": 314,
+    "x": 311,
     "y": 653,
     "w": 158,
     "h": 170
@@ -42,7 +42,7 @@
   {
     "id": "robotWorried",
     "file": "robotWorried.png",
-    "x": 314,
+    "x": 311,
     "y": 653,
     "w": 158,
     "h": 170
@@ -50,7 +50,7 @@
   {
     "id": "robotWink",
     "file": "robotWink.png",
-    "x": 314,
+    "x": 311,
     "y": 653,
     "w": 158,
     "h": 170

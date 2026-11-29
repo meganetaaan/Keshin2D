@@ -17,13 +17,27 @@ PARTS.mkdir(exist_ok=True, parents=True)
 def load(path):
     return np.array(Image.open(path).convert("RGBA"))
 
-src = load(HERE.parent / "reference.png")
-bald = load(HERE / "blank.png")
-clean = load(HERE / "no-glasses.png")
-hair = load(HERE / "hair.png")
-H, W = src.shape[:2]
+W, H = 1312, 1199
 y, x = np.mgrid[:H, :W]
 layout = []
+
+
+def register(filename, horizontal_scale, source_x, target_x, source_rows, target_rows):
+    art = load(HERE / filename)
+    map_x = (source_x + (x - target_x) / horizontal_scale).astype(np.float32)
+    map_y = np.interp(y, target_rows, source_rows).astype(np.float32)
+    return cv2.remap(art, map_x, map_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+
+
+# Match the eye line, chin, collar and hem independently so changing the
+# standing height of the new drawing doesn't move the tracked facial features.
+bald = register("cel-body.png", 0.866, 653, 658,
+                [-140, 68, 389, 472, 516, 625, 716, 844, 1179, 1250],
+                [0, 197, 475, 546, 578, 676, 762, 877, 1167, 1230])
+hair = register("cel-hair.png", 0.863, 658, 656,
+                [-10, 54, 131, 217, 354, 545, 589, 666, 777, 1200],
+                [0, 58, 120, 183, 304, 461, 498, 575, 674, 1199])
+
 
 def save(name, rgba, alpha, z, pivot):
     rgba = rgba.copy()
@@ -43,50 +57,47 @@ def polygon(points):
                  lineType=cv2.LINE_AA)
     return mask
 
-def mix(a,b,f):
-    return np.uint8(np.round(a * (1-f[:,:,None]) + b * f[:,:,None]))
 
 # The jaw line and both ends of the hoodie are extracted separately. A short
 # extension behind the chin lets the face move without uncovering the canvas.
-jaw_x = [510,525,540,555,575,595,615,635,650,659,669,685,705,724,744,765,780,790,810]
-jaw_y = [552,569,600,622,639,649,659,669,675,676,674,669,658,647,636,619,598,576,548]
-jaw_line = np.interp(np.arange(W),jaw_x,jaw_y)
-for i in range(554,766):
-    expected = round(jaw_line[i])
-    lo = expected-3
-    jaw_line[i] = lo + np.argmin(bald[lo:expected+4,i,0]) + 1
+jaw_x = 658 + 0.866 * (np.arange(500, 811, 10) - 653)
+jaw_ink = [498, 517, 535, 549, 560, 568, 576, 582, 589, 594, 600,
+           605, 609, 614, 618, 621, 620, 617, 613, 609, 604, 598,
+           593, 586, 580, 572, 563, 553, 541, 524, 503, 508]
+jaw_y = np.interp(np.array(jaw_ink) + 4, [472, 516, 625, 716], [546, 578, 676, 762])
+jaw_line = np.interp(np.arange(W), jaw_x, jaw_y)
 face_region = (y <= jaw_line[None,:]) | ((y<595)&((x<525)|(x>790)))
 face_alpha = bald[:,:,3] * face_region
 face_alpha[(x<449)|(x>862)|(y<189)] = 0
 save("faceBase", bald, face_alpha, 20, [658,532])
 
-torso = mix(bald,src,np.clip((y-680)/18,0,1))
-take = (y>=640) & ~face_region
+torso = bald.copy()
+take = (y>=640) & (y > jaw_line[None,:] + 2)
 torso[:,:,3] = np.where(take,torso[:,:,3],0)
-neck = np.zeros_like(src)
-neck_m = polygon([(600,617),(718,617),(722,667),(720,694),(596,694),(594,669)])
+neck = np.zeros_like(bald)
+neck_m = polygon([(600,617),(713,617),(714,667),(714,694),(603,694),(602,669)])
 for row in range(616,695):
     neck[row,594:723,:3] = bald[684,594:723,:3]
 neck[:,:,3] = neck_m
-torso = np.array(Image.alpha_composite(Image.fromarray(neck),Image.fromarray(torso)))
+# A turn lifts the nape away from the left collar. Keep the recessed
+# shadow on the torso so it still covers the join when the hair moves.
+collar_back = Image.new("RGBA", (W, H), (66, 40, 33, 0))
+collar_back.putalpha(Image.fromarray(polygon([
+    (551, 652), (562, 632), (588, 618), (610, 616),
+    (617, 626), (615, 665), (594, 678), (564, 671),
+])))
+collar_back.alpha_composite(Image.fromarray(neck))
+torso = np.array(Image.alpha_composite(collar_back, Image.fromarray(torso)))
 save("body",torso,torso[:,:,3],0,[658,718])
 
-# Use the generated cutout for the strand silhouettes. Restore reference
-# texture across the large visible surfaces, retaining reconstructed pixels
-# under glasses and around each bang's inner edge.
+# Remove isolated transparent-edge speckles before splitting the painted wig.
 alpha = hair[:,:,3].copy()
 opaque = np.uint8(alpha>120)
 count, labels, stats, _ = cv2.connectedComponentsWithStats(opaque,8)
 largest = 1+np.argmax(stats[1:,cv2.CC_STAT_AREA])
 kept = cv2.dilate(np.uint8(labels==largest),np.ones((5,5),np.uint8))
 alpha *= kept
-interior = cv2.distanceTransform(np.uint8(alpha>200),cv2.DIST_L2,5)
-restore = np.clip((interior-3)/6,0,1)
-restore[(y>382)&(y<415)&(x>504)&(x<806)] = 0
-restore[(y>423)&(y<566)&(x>460)&(x<858)] = 0
-restore[(y>620)&(x>470)&(x<850)] = 0
-restore = cv2.GaussianBlur(restore,(0,0),3) * np.clip((interior-1)/4,0,1)
-art = mix(hair,src,restore)
+art = hair
 
 def cubic(a,b,c,d):
     t = np.linspace(0,1,100)[:,None]
@@ -127,29 +138,6 @@ index[(y<184)&~ahoge] = 0
 index[(side_l>0)&left&(y>555)] = 1
 index[(side_r>0)&right&(y>555)] = 2
 
-# The lower rows of both ears belong to the face. Preserve exactly the side
-# strand in front of each ear, even when it originally passed under a temple.
-ear_paths = [
-    [(438,443),(505,443),(499,467),(501,485),(508,501),(518,512),(527,519),
-     (516,514),(505,507),(502,503),(508,516),(519,528),(524,532),(513,524),
-     (507,520),(513,530),(521,537),(511,531),(501,518),(496,507),(492,496),
-     (488,486),(484,481),(479,478),(472,477),(468,479),(465,483),(462,490),
-     (460,501),(461,517),(465,530),(469,538),(480,549),(497,562),(514,574),
-     (520,577),(522,588),(435,590)],
-    [(876,443),(807,443),(811,467),(812,478),(811,493),(807,504),(800,514),
-     (808,510),(816,501),(811,514),(804,523),(796,530),(804,525),(811,518),
-     (818,508),(823,496),(830,485),(836,480),(841,477),(846,478),(850,481),
-     (854,487),(857,498),(857,515),(855,528),(849,539),(838,550),(821,563),
-     (805,575),(796,578),(791,588),(878,590)],
-]
-for side,points in enumerate(ear_paths):
-    boundary = polygon(points)
-    x1,x2 = (451,531) if side==0 else (786,865)
-    zone = np.uint8((y>451)&(y<582)&(x>x1)&(x<x2))
-    fade = np.clip(cv2.distanceTransform(zone,cv2.DIST_L2,5)/8,0,1)
-    alpha = np.uint8(np.round((1-fade)*alpha+fade*boundary))
-    art = mix(art,clean,fade)
-
 entries = [
     ("hairBack",10,[658,215]),("hairL",50,[580,190]),("hairR",51,[756,190]),
     ("hairFringeL",52,[658,191]),("hairFringeR",53,[701,190]),
@@ -171,6 +159,9 @@ for i,(name,z,pivot) in enumerate(entries):
         mask[apron]=alpha[apron]
     if i==0:
         backing = load(HERE / "rear.png")
+        # The hidden nape takes the flat cast shadow of the visible back locks.
+        shade = backing[:, :, 0] > 99
+        backing[:, :, :3] = np.where(shade[:, :, None], [107, 62, 47], [66, 40, 33])
         # The reference neck is in front of the nape. Leave room for it
         # underneath the moving head in the viewer's fixed torso draw order.
         cap = polygon([(306,98),(1000,98),(1000,700),(724,700),
@@ -193,7 +184,7 @@ for side,top,bottom in [
          curve((802,405),(768,391),(729,393),(697,404))),
 ]:
     mask = polygon(top+bottom)
-    weight = np.clip((162-src[:,:,0].astype(float))/75,0,1)
-    save("brow"+side,src,mask*weight,60,[570 if side=="L" else 749,396])
+    ink = np.full_like(bald, (70, 43, 35, 255))
+    save("brow"+side,ink,mask,60,[570 if side=="L" else 749,396])
 
 (Path.cwd() / "head-layout.json").write_text(json.dumps(layout,ensure_ascii=False,indent=2),encoding="utf8")

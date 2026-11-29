@@ -1,12 +1,40 @@
 {
-  "generator": "Codex image_gen.imagegen",
-  "references": [
-    "reference.jpg",
-    "../reference.png"
-  ],
-  "prompt": "prompt.txt",
-  "transparent_background": true,
-  "generated": "robot.png",
-  "generated_sha256": "d344b0897f3ea70b0618a1d1c1605cd3f7f8bdca40ba6ae91f841df2355e461d",
-  "model_and_seed": "Tool defaults; model ID and seed were not exposed."
+  "original_design": {
+    "generator": "Codex image_gen.imagegen",
+    "references": [
+      "reference.jpg",
+      "../reference.png"
+    ],
+    "prompt": "prompt.txt",
+    "transparent_background": true,
+    "generated": "robot.png",
+    "generated_sha256": "d344b0897f3ea70b0618a1d1c1605cd3f7f8bdca40ba6ae91f841df2355e461d",
+    "model_and_seed": "Tool defaults; model ID and seed were not exposed."
+  },
+  "current_sprite": {
+    "source": "../style/chiwa-style-key.png",
+    "source_sha256": "3902276298b5034094d4ac2d6ec3763f2d7977374fe9319cf12dd074f9d6c7ed",
+    "source_crop_xyxy": [
+      225,
+      640,
+      445,
+      890
+    ],
+    "registration": "build.py traces the casing and pedestal separately on a 3x detail and extends the swivel behind the casing.",
+    "output_px": [
+      158,
+      170
+    ],
+    "neutral_pivot_px": [
+      84,
+      123
+    ],
+    "display_states": [
+      "neutral",
+      "smile",
+      "surprise",
+      "worried",
+      "wink"
+    ]
+  }
 }

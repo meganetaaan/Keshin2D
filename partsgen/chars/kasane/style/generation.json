@@ -1,0 +1,11 @@
+{
+  "generator": "image_gen.imagegen",
+  "source_revision": "b1378f60ad7b3f8450e26f892078dca5e1570314",
+  "source_files": [
+    "partsgen/chars/kasane/expressions/通常.png",
+    "docs/images/chiwa.jpg"
+  ],
+  "transparent_background": true,
+  "prompt": "Create ONE production-quality front-on anime bust style key on transparent background. Reference image 1 is Kasane, preserve her exact subject, pose, framing, size of head, location of face, shoulder robot, adult-ish gently smiling demeanor, iconic asymmetric bob, loop ahoge, green eyes, thin round black glasses, charcoal hoodie and headphones with orange paw buttons and orange drawstrings and exact legible Stack-chan orange chest text. White small box robot with black face screen and dot-dot-line expression, attached at viewer left shoulder. Reference 2 is solely a paint and inking model sheet of Chiwa. Draw image 1 afresh with Chiwa's unusually clean printed Japanese animation production cel style: decisively tapered warm-dark outer contour, fewer thin interior lines, chunky graphic locks with a single deliberate flat warm shade plane, broad hard-edged peach-caramel glints with rounded notches, large green iris with simple two tone jewel shapes, assertive upper lashes, peach cheek hatch and restrained blush, garment folds in flat dark blue-gray shapes, orange accent as flat enamel. Keep brunette hair and original Kasane character recognition, glasses, no orange hair or bone clips or earrings. Preserve full loop and hoodie bottom in frame, single centered character; no swatches, no labels, no layout panels, no landscape, no gradients except subtle blush. An art director should see these are two different characters in one show.",
+  "output": "chiwa-style-key.png"
+}

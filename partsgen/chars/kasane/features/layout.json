@@ -3,9 +3,9 @@
     "id": "glasses",
     "file": "glasses.png",
     "x": 479,
-    "y": 430,
+    "y": 431,
     "w": 359,
-    "h": 128,
+    "h": 127,
     "role": "glasses"
   },
   {
@@ -38,10 +38,10 @@
   {
     "id": "upperLashR",
     "file": "upperLashR.png",
-    "x": 702,
-    "y": 435,
-    "w": 114,
-    "h": 72,
+    "x": 701,
+    "y": 440,
+    "w": 113,
+    "h": 61,
     "role": "upperLash"
   },
   {
@@ -110,10 +110,10 @@
   {
     "id": "upperLashL",
     "file": "upperLashL.png",
-    "x": 501,
-    "y": 435,
+    "x": 503,
+    "y": 440,
     "w": 114,
-    "h": 72,
+    "h": 61,
     "role": "upperLash"
   },
   {
@@ -155,9 +155,9 @@
   {
     "id": "mouthClosed",
     "file": "mouthClosed.png",
-    "x": 625,
+    "x": 627,
     "y": 593,
-    "w": 68,
+    "w": 64,
     "h": 14,
     "role": "mouthClosed"
   },

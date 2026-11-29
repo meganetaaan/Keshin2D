@@ -37,9 +37,29 @@
       "prompt_utf8": "rear-prompt.txt",
       "reference": "../reference.png",
       "sha256": "6e6cde2550b5eef18a27a501c287f3c80099863c4fa9083f2c46928fc1026483"
+    },
+    {
+      "output": "cel-hair.png",
+      "prompt": "Sprite-rig production edit. First image is the master alpha silhouette and geometry, canvas proportions, centered position, exact bangs, hair-only cutout; second is the color and cel-shading reference. REDRAW THE FIRST IMAGE, only its isolated brunette wig on alpha at the same registration, shape and position, matching the flat warm brunette cel colors and big precise hard-boundary peach highlight band and strong bold dark tapered ink of the second image. The smooth lobed graphic caramel/peach specular stripes are essential, simplified geometric shadow planes; dark warm ink. Critical: identical composition and tips, preserve isolated front fringe with empty facial opening and no face, no skin, no clothing, no glasses, no robot; full complete ahoge loop with space above, hair drawing in the upper half of first image canvas at exactly same scale, fully transparent surround, unused bottom half transparent.",
+      "references": [
+        "hair.png",
+        "../style/chiwa-style-key.png"
+      ],
+      "transparent_background": true,
+      "sha256": "e5671943a2e7a88f27ad09e17c8c554cae115c97034707702b992f8bb38dc43b"
+    },
+    {
+      "output": "cel-body.png",
+      "prompt": "Sprite-rig production edit. First image is the geometrical source: a bald blank-faced head, small nose mark, ears, neck with clean shoulders, grey hoodie and orange Stack-chan lettering, headphones. REDRAW THE FIRST IMAGE with bolder ink and flat cel shading from second color/style reference, maintain first body's orientation, size, proportions and placement, geometry of face and tip of chin, neck, headphones, and eye/mouth areas empty. Both shoulders bare of accessories, robot completely omitted, left shoulder shows complete unobstructed hood exactly as right. Bald clean face with NO HAIR OR BROWS OR EYES OR MOUTH OR GLASSES; ears and tiny nose dot and soft blush only. Short very fine subtle diagonal blush marks, never below jaw. Matching approved second-image warm ivory skin, warm auburn ear shadow, charcoal-indigo hoodie and decisive angular triangular shadows, full orange letters Stack-chan, orange drawstrings, black headphones and orange paw earcups. Non-reflective body nearly flat, NO painterly shading, stick closely to crisp drawn cel edges and graphic planes of Ref 2. Single centered transparent full bust including complete shoulders and bottom of hoodie and head top. Face blank for rig.",
+      "references": [
+        "blank.png",
+        "../style/chiwa-style-key.png"
+      ],
+      "transparent_background": true,
+      "sha256": "88469a140c6e3b6772a31578ae4cab07d27842cddc3cf584631450268ee08c18"
     }
   ],
-  "coordinate_system": "Pixels on original canvas. Origin top-left, x right, y down. layout.json records crop rectangles and deformation pivots.",
+  "coordinate_system": "The original geometry and the two cel paintings use 1312 × 1199 transparent canvases. build.py maps the cel paintings' landmarks into original coordinates before cropping. layout.json records the final crop rectangles and pivots.",
   "build": {
     "cwd": "repository root",
     "command": "python -I partsgen/tools/pipeline.py model kasane",
