@@ -21,7 +21,7 @@
 
 - **起動**: `python tools/serve.py`（`start.bat`・`start.sh`）。`--model <名前>`・`--port <番号>`・`--no-browser`。`index.html` を直接開いても、動かない（ファイルからの読み込みを、ブラウザが止める）。
 - **Python** は、仮想環境（`.venv`）で、`-I` を付けて実行する（`./.venv/Scripts/python.exe -I partsgen/tools/pipeline.py …`。Windows 以外は `./.venv/bin/python`）。ビューアと `tools/serve.py`・`tools/check_repo.py` は、標準ライブラリだけで動く。
-- **同梱のモデルは `kurage02` と `chiwa`。** `models/<名前>/` は、道具（`pipeline.py model <名前>`）が、`partsgen/chars/<名前>/char.json` から書き出した物。手で書き換えない（直すのは `char.json`）。書き出しには、元の絵と、描かせた絵のある作業フォルダが要る（リポジトリには入っていない）。
+- **同梱のモデルは `kurage02`・`chiwa`・`kasane`。** `models/<名前>/` は、道具（`pipeline.py model <名前>`）が、`partsgen/chars/<名前>/char.json` から書き出した物。手で書き換えない（直すのは `char.json`）。書き出しには、元の絵と、描かせた絵のある作業フォルダが要る（`kasane` の制作素材は `partsgen/chars/kasane/` に同梱）。
 - **自分で作ったモデル・設定・起動用の bat は、git に入れない**（`.gitignore` で外してある。`models/<名前>/`・`partsgen/chars/<名前>/`・`start_<名前>.bat`）。
 - **`vendor/` の中は変えない**（同梱した外部の物。チェックサムと合わなくなる）。
 - **新しい動きは、モデルの設定に書いたときだけ効く項目にする。** 書かなければ、前と同じ動き・同じ書き出しになるようにする（同梱の 2 体が変わらないことを、下の方法で確かめる）。

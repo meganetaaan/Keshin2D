@@ -1638,6 +1638,10 @@ for p_ in EXTRAS.get("physics", []):
                 print("frame: %s 付いている点 %s 房 %s" % (e_["id"], fr_["anchor"], fr_.get("follow")))
             e_["frame"] = fr_
         PHYS.append(e_)
+expression_layers = {entry["name"]: entry["expressionKey"] for entry in EXTRAS.get("layers", []) if entry.get("expressionKey")}
+for layer in layers:
+    if layer["name"] in expression_layers:
+        layer["expressionKey"] = expression_layers[layer["name"]]
 if PHYS:
     MODEL["physics"] = PHYS
 if PIN_PIECES:
@@ -1728,10 +1732,12 @@ if KEY_MOUTH and KEY_MOUTH_IMG:
                                         "U": [round(float(oy + S * (mb2_[1] + v_ * syk_)), 1) for v_ in k_["U"]],
                                         "Lo": [round(float(oy + S * (mb2_[1] + v_ * syk_)), 1) for v_ in k_["Lo"]], "open": bool(k_["open"])}
                                   for nm_, k_ in KEY_MOUTH["keys"].items()}}
+    if CHAR.get("keyMouth", {}).get("mixOpenWithExpression"):
+        MODEL["keyMouth"]["mixOpenWithExpression"] = True
 # eyeLineClip: true で、下まつげ・目尻の線・二重の線を、顔の輪郭の内側だけに描く（奥の目が輪郭をまたぐキャラ。書かなければ前と同じ）
 # diffAttach: {"涙": "eye", "汗": "eye"} のように、表情の差分を、目と同じ動きにする（目のすぐ下に描いた涙・汗の粒。書かなければ、肌の面）
 # hairWrap: 後ろの房を、形を保ったまま、頭のまわりを回る塊として動かす強さ（0〜1。エンジンの HAIR_WRAP。頭の横に大きく張り出した房があるキャラ）
-for k_ in ("browAmp", "browTint", "lashOver", "lidShadow", "expr", "pinAttach", "mouthKeySharp", "keyMouthShapes", "noseAxis", "hairWrap", "diffAttach", "eyeLineClip", "hatDome"):
+for k_ in ("browAmp", "browTint", "lashOver", "lidShadow", "expr", "pinAttach", "mouthKeySharp", "keyMouthShapes", "noseAxis", "hairWrap", "diffAttach", "eyeLineClip", "hatDome", "accessories", "demoExpressions"):
     if CHAR.get(k_) is not None:
         MODEL[k_] = CHAR[k_]                        # 眉の動きの大きさ、キャラごとの表情の足し・上書き。pinAttach: 髪飾りの動き（"skin" = 頭の面に沿う）
 if EYE_MARKS is not None and "目の下の印" in LAYER_NAMES_:

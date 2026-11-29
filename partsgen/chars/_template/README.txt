@@ -18,3 +18,5 @@ prompts/（このフォルダには無い。chars/<キャラ名>/prompts/ を作
   - extras.jobs の 61〜68（キーの形のシート。範囲 box は kurage02 の値なので、段階 5c で必ず置き直す）
   - hair（box・whorl・center_x などは kurage02 の値。back の box は段階 2、ほかは段階 5b で置き直す）
 値は kurage02 の char.json から写した。このひな形と MASTER_PROMPT.md で、開発中に 5 体を通している（確かめてある範囲は、MASTER_PROMPT.md の冒頭）。
+
+着脱する小物があるときは char.json の accessories に表示名（label）と対象レイヤー名の配列（layers）を指定する。表情で絵が変わる小物の作り方は partsgen/WORKFLOW.md「着脱できる小物を作る」を参照。

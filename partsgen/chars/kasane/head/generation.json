@@ -1,0 +1,54 @@
+{
+  "generator": "Codex built-in image_gen.imagegen",
+  "input": {
+    "path": "../reference.png",
+    "sha256": "66c3dd1f7ba60acb517e470c201a625fb275c030ca48e9cd0557d0deb670a8ed"
+  },
+  "settings": {
+    "transparent_background": true,
+    "output_mode": "RGBA",
+    "registered_canvas_px": [
+      1312,
+      1199
+    ],
+    "model_and_seed": "Tool defaults. The interface did not expose a model ID or seed."
+  },
+  "generations": [
+    {
+      "output": "blank.png",
+      "prompt_utf8": "prompt.txt",
+      "reference": "../reference.png",
+      "sha256": "a1de4a9aa1d98d50b75f156daa55b55f72f79385a196ab339655d8c301a029b5"
+    },
+    {
+      "output": "no-glasses.png",
+      "prompt_utf8": "no-glasses-prompt.txt",
+      "reference": "../reference.png",
+      "sha256": "4a9e379f8bdb4c6a5fa050bf93b5ca142b1c949a04217833d5de63bd52f88e79"
+    },
+    {
+      "output": "hair.png",
+      "prompt_utf8": "hair-prompt.txt",
+      "reference": "../reference.png",
+      "sha256": "91fbb5e4a3f1e54f2578d524c64f9ff594d2edd285347d9233d75cd9e5d01976"
+    },
+    {
+      "output": "rear.png",
+      "prompt_utf8": "rear-prompt.txt",
+      "reference": "../reference.png",
+      "sha256": "6e6cde2550b5eef18a27a501c287f3c80099863c4fa9083f2c46928fc1026483"
+    }
+  ],
+  "coordinate_system": "Pixels on original canvas. Origin top-left, x right, y down. layout.json records crop rectangles and deformation pivots.",
+  "build": {
+    "cwd": "repository root",
+    "command": "python -I partsgen/tools/pipeline.py model kasane",
+    "python": "3.14.7",
+    "packages": {
+      "Pillow": "13.0.0",
+      "numpy": "2.5.3",
+      "opencv-python-headless": "5.0.0.93"
+    },
+    "outputs": "models/kasane/parts/*.png; model_out/head-layout.json in the character work directory."
+  }
+}

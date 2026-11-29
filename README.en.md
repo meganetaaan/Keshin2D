@@ -19,9 +19,9 @@
 
 Keshin2D ("keshin", 化身, is the Japanese word for avatar) deforms a character's layered artwork with WebGL2 meshes every frame: head turn, gaze, blinks, expressions, mouth shapes, and hair and accessory physics. No dedicated modeling software is needed. All you need to run it is Python and a browser.
 
-Two models are bundled. One of them, chiwa, was built end to end from a single character picture with the tools and the workflow in this repository.
+This fork includes Kasane, kurage02 and chiwa. The chiwa model was built end to end from a single character picture with the tools and the workflow in this repository.
 
-**▶ Try it in the browser: <https://rotejin.github.io/Keshin2D/>** (no install; switch between the two models with the selector at the top of the panel)
+**▶ Try the upstream demo in the browser: <https://rotejin.github.io/Keshin2D/>** (no install; switch between the two models with the selector at the top of the panel)
 
 The control panel and the character-building documents are in Japanese. This page explains what the controls do.
 
@@ -51,7 +51,7 @@ Get the files with **Code → Download ZIP** on this page and extract them, or `
 A browser opens and shows kurage02. Google Chrome is used if it is installed, otherwise your default browser.
 The window that opened (the black console) is a small local server. To stop it, press Ctrl+C in that window or close it.
 
-- **Switching models**: use the selector at the top of the panel. To open chiwa first, run `start.bat --model chiwa` (`./start.sh --model chiwa`).
+- **Switching models**: use the selector at the top of the panel. To open Kasane directly, run `python tools/serve.py --model kasane`.
 - Port 8770 is used. If it is taken, the next free port is used (up to 20 ports higher). You can also pass `--port N`.
 - Opening `index.html` by double-clicking it does not work, because browsers block loading from local files. Always start it as described above.
 
@@ -68,6 +68,8 @@ The window that opened (the black console) is a small local server. To stop it, 
 
 ## Bundled models
 
+Kasane wears removable glasses and carries Stack-chan on her right shoulder. Select a smile, surprise, a worried expression or a wink to change the robot’s display and head tilt. Its feet stay on her shoulder. The glasses and the robot have separate visibility controls. [Viewer recording](partsgen/chars/kasane/verification/native-viewer.mp4) · [Expression comparison](partsgen/chars/kasane/verification/native-expressions.jpg) · [Rebuild instructions](partsgen/chars/kasane/NOTES.md)
+
 | kurage02 (クラゲちゃん) | chiwa (チワちゃん) |
 | --- | --- |
 | <img src="docs/images/kurage02.jpg" alt="Expressions and head turns of kurage02" width="380"> | <img src="docs/images/chiwa.jpg" alt="Expressions and head turns of chiwa" width="380"> |
@@ -78,7 +80,7 @@ The window that opened (the black console) is a small local server. To stop it, 
 
 The tools and the workflow were also fixed along the way while chiwa was being built (notes: [partsgen/chars/chiwa/NOTES.md](partsgen/chars/chiwa/NOTES.md)).
 
-Both bundled models are under the same MIT License as the code ([License](#license)).
+The kurage02 and chiwa models are under the same MIT License as the code ([License](#license)).
 
 ## Controls
 
@@ -88,7 +90,7 @@ The panel on the left has three levels. For everyday use you only need the top o
 
 | Control (label in the panel) | What it does |
 |---|---|
-| Model selector (top) | Switches models: the two bundled ones and any you made |
+| Model selector (top) | Switches models: the bundled models and any you made |
 | 動かし方 (drive mode) | マウス = follow the mouse, カメラ = follow your face with a webcam, おまかせ = repeat a scripted act of about 14 seconds. Pressing マウス also resets the expression |
 | マイクで口パク (mic lip sync) | Moves the mouth with your voice; the shape follows the vowel. The bar on the right shows the volume |
 | 口パクデモ (lip sync demo) | Shows a talking mouth without sound |
@@ -190,12 +192,12 @@ Folder layout:
 | `index.html`, `js/avatar.js` | The viewer and the engine |
 | `js/keyshape.js` | Drives the eyes and the mouth by deforming drawn key shapes |
 | `js/lipsync.js` | Microphone lip sync (volume and vowels) |
-| `models/<name>/` | A model (`model.json` and `parts/*.png`). `kurage02` and `chiwa` are bundled |
+| `models/<name>/` | A model (`model.json` and `parts/*.png`). `kurage02`, `chiwa` and `kasane` are bundled |
 | `models/index.json` | The list for the model selector (`tools/serve.py` adds your own models automatically) |
 | `tools/serve.py` | The local server used by `start.bat` and `start.sh` |
 | `tools/check_repo.py` | Checks that the repository is complete and consistent |
 | `vendor/mediapipe/` | Webcam face tracking (MediaPipe Tasks Vision 0.10.14 and the Face Landmarker model, with checksums in `SHASUMS256.txt`) |
-| `partsgen/` | Tools and documents for building a new character; `partsgen/chars/` holds the settings, prompts and notes of the two bundled models |
+| `partsgen/` | Tools and documents for building a new character; `partsgen/chars/` holds the settings, prompts and notes of the bundled models |
 | `docs/images/` | Pictures used on this page |
 
 It also runs from static hosting such as GitHub Pages, without the server. In that case the selector shows the models listed in `models/index.json`.
@@ -270,7 +272,7 @@ For anything else, contact the author on X: [@rotejin](https://x.com/rotejin).
 
 ## License
 
-- [MIT License](LICENSE). The code (`js/`, `tools/`, `partsgen/` and the rest), the bundled models `kurage02` and `chiwa` (the images and `model.json` under `models/`) and the pictures in `docs/images/` are all MIT. Only the MediaPipe files bundled in `vendor/mediapipe/` are Apache License 2.0. You may use a bundled model as your own avatar, modify it, and use it in streams or commercially, under the MIT terms (keep the copyright notice and the license text).
+- [MIT License](LICENSE). The code (`js/`, `tools/`, `partsgen/` and the rest), the bundled models `kurage02` and `chiwa` (the images and `model.json` under `models/`) and the pictures in `docs/images/` are all MIT. Only the MediaPipe files bundled in `vendor/mediapipe/` are Apache License 2.0. You may use either of those two models as your own avatar, modify it, and use it in streams or commercially, under the MIT terms (keep the copyright notice and the license text).
 - Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 A character you build from your own picture is yours (subject to the rights in your source picture and the terms of the image generator you used).

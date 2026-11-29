@@ -96,6 +96,15 @@ def check_json_and_models():
         except (OSError, ValueError) as e:
             say(False, "%s が読める（%s）" % (mj, e))
             continue
+        if "accessories" in model:
+            layer_names = {layer["name"] for layer in model["layers"]}
+            labels = set()
+            for item in model["accessories"]:
+                label = item.get("label", "")
+                members = item.get("layers", [])
+                say(bool(label) and label not in labels and bool(members) and all(m in layer_names for m in members),
+                    "%s: 装着品「%s」の表示名と対象レイヤー" % (n, label))
+                labels.add(label)
         refs = sorted(set(png_refs(model)))
         missing = [r for r in refs if not exists_exact("models/%s/parts/%s" % (n, r))]
         say(not missing, "%s: model.json が指す絵 %d 枚が、大文字小文字まで同じ名前で全部ある" % (n, len(refs))

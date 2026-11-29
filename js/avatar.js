@@ -1525,7 +1525,7 @@ function classify(L) {
   if (path === '頭/ピン留め') return model.pinAttach === 'skin' ? { cell: 30, deform: (x, y, out) => { surfMap(SKIN, x, y, out); headPose(out); } } : groupPart(pin, 30);
   if (path === '頭/帽子') return hairPart(L, 'bangs', SHELL.hat, L.y, L.h, HAT_SWAY);
   if (path.startsWith('表情差分')) {
-    const key = n.replace(/[RL]$/, '');
+    const key = L.expressionKey || n.replace(/[RL]$/, '');
     let p;
     if (/ハート|しいたけ|ぐるぐる|闇/.test(n)) p = eyePart(L, L.x + L.w / 2 < HX ? 'R' : 'L');
     else if ((model.diffAttach || {})[key] === 'eye') {
@@ -1989,7 +1989,7 @@ function keyMouthStep(dt) {
   if (v > 0.01 && vs > 0.01) {
     for (const nm of names) kmT[nm] *= 1 - v;
     for (const c of ['a', 'i', 'u', 'e', 'o']) if (km.has(c)) kmT[c] = (kmT[c] || 0) + v * kmVow[c] / vs;
-  } else if (cur.mouthOpen > 0.01 && !Object.keys(em).some((n) => n !== 'closed' && km.K[n] && km.K[n].open)) {
+  } else if (cur.mouthOpen > 0.01 && (model.keyMouth.mixOpenWithExpression || !Object.keys(em).some((n) => n !== 'closed' && km.K[n] && km.K[n].open))) {
     // 閉じた口（closed）は、歯が見える絵柄（ギザ歯など）でも、口の開きで開ける（中が見えるキーとして数えると、開きが効かなかった）
     const O = clamp(cur.mouthOpen, 0, 1), a = km.has('small') ? 'small' : 'a', hl = km.has('laugh');
     const wS = O < 0.4 ? O / 0.4 : O < 0.75 ? 1 - (O - 0.4) / 0.35 : 0;
@@ -2027,6 +2027,11 @@ function addPart(L) {
   p.mesh = gridMesh(L, p.cell);
   p.tex = makeTexture(L.img);
   p.alpha = p.alpha || one;
+  if (L.expressionKey && !p.diff) {
+    const alpha = p.alpha;
+    p.diff = L.expressionKey;
+    p.alpha = () => alpha() * (diffW[L.expressionKey] || 0);
+  }
   p.sel1 = p.sel1 || NONE; p.sel2 = p.sel2 || NONE;
   parts.push(p);
   return p;
@@ -2117,6 +2122,16 @@ const VIEW = { cx: +(q.get('cx') || MV.cx || 1500), cy: +(q.get('cy') || MV.cy |
 {
   const VIEW0 = { cx: VIEW.cx, cy: VIEW.cy, half: VIEW.half }, VKEY = MODEL_NAME + '.view.v1';
   const fixedView = q.has('cx') || q.has('cy') || q.has('zoom');
+  if (MV.minHalfWidth > 0 && !q.has('zoom')) {
+    const baseHalf = VIEW0.half;
+    const fitWidth = () => {
+      const followsDefault = VIEW.half === VIEW0.half;
+      VIEW0.half = Math.max(baseHalf, MV.minHalfWidth * innerHeight / Math.max(1, innerWidth));
+      if (followsDefault) VIEW.half = VIEW0.half;
+    };
+    fitWidth();
+    addEventListener('resize', fitWidth);
+  }
   if (!fixedView) {
     try { const v = JSON.parse(localStorage.getItem(VKEY) || 'null'); if (v && [v.cx, v.cy, v.half].every((n) => typeof n === 'number' && isFinite(n))) Object.assign(VIEW, { cx: v.cx, cy: v.cy, half: clamp(v.half, 60, 6000) }); } catch (e) { /* 保存が使えない環境では初期の配置 */ }
   }
@@ -2279,6 +2294,7 @@ function render(time, dt) {
       continue;
     }
     const p = d.p, L = p.L;
+    if (hiddenAccessoryLayers.has(L.name)) continue;
     if (!showHair && /^(結び髪|後ろ髪|頭\/前髪|頭\/帽子|頭\/ピン留め|頭\/顔\/輪郭\/前髪影)/.test(L.path)) continue;
     const a = (d.alpha ? d.alpha() : p.alpha() * (L.hidden && !p.diff ? 0 : 1)) * L.opacity;
     if (a <= 0.003) continue;
@@ -2641,7 +2657,7 @@ function actFire(c) {
     if (c.blink !== 0 && Math.hypot(act.L[0] - oL[0], act.L[1] - oL[1]) > 0.45 && !blink.steps) blink.next = nowT + 20;
   }
   if (c.blink === 1 && !blink.steps) blink.next = nowT;
-  if (c.expr) setExpr(c.expr);
+  if (c.expr) setExpr(model.demoExpressions?.[c.expr] || c.expr);
   for (const k of ['tilt', 'lean', 'smile', 'eye', 'wink', 'sink']) if (k in c) act[k] = c[k];
   act.eyeRate = c.eyeRate || 9;
   if (c.line) { act.line = c.line; act.lineT0 = tc; status(c.say); }
@@ -3001,7 +3017,7 @@ if (PHYS.length) {
 }
 // ---- 母音の口の大きさ（好みに合わせる）。母音を選ぶと、その形のまま口が止まり、スライダーで形を決められる
 let vowelsOut = null;   // 「OBS 用の URL」に入れる、母音の形（初期値と違う物だけ）
-if (model.mouthVector && model.mouthVector.style === 2) {
+if (model.mouthVector?.style === 2 || (keyMouth && LS.VOWELS.every(v => keyMouth.has(v)))) {
   const root = $('#vowels');
   root.insertAdjacentHTML('beforeend', '<h3>母音の口の大きさ</h3>');
   const note = document.createElement('div'); note.className = 'hint'; note.style.cssText = 'margin:0 0 6px';
@@ -3160,7 +3176,8 @@ if (model.mouthVector && model.mouthVector.style === 2) {
   const usable = (n) => { const d = EXPR[n].diffs || []; return !d.length || (d.some((x) => haveDiff.has(x)) && d.every((x) => !/ハート|しいたけ|ぐるぐる/.test(x) || haveDiff.has(x))); };
   const names = Object.keys(EXPR).filter(usable);
   const want = ['通常', 'にこ', '笑顔', '照れ', '怒り', 'びっくり', '困り', 'ウインク'].filter((n) => names.includes(n));
-  const favs = want.length >= 5 ? want : names.slice(0, 8);   // その表情が無いモデル（前の作り方）では、先頭から 8 個
+  const authored = Object.keys(model.expr || {}).filter((n) => n !== '通常' && names.includes(n));
+  const favs = authored.length ? ['通常', ...authored].slice(0, 10) : want.length >= 5 ? want : names.slice(0, 8);
   const xr = $('#exprs'), fr = xr.querySelector('.favs'), mr = xr.querySelector('.more');
   const add = (name, root, key) => {
     const b = document.createElement('button');
@@ -3208,6 +3225,41 @@ $('#mic').addEventListener('change', (e) => { if (e.target.checked) startMic(); 
   }, 80);
 }
 $('#mirror').addEventListener('change', (e) => { mirror = e.target.checked; });
+const hiddenAccessoryLayers = new Set();
+const hiddenAccessories = new Set();
+for (const { label } of model.accessories || []) {
+  const section = $('#accessories');
+  section.hidden = false;
+  const item = document.createElement('label');
+  item.className = 'chk';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = !q.getAll('hideAccessory').includes(label);
+  const update = () => {
+    if (input.checked) hiddenAccessories.delete(label);
+    else hiddenAccessories.add(label);
+    hiddenAccessoryLayers.clear();
+    for (const accessory of model.accessories) {
+      if (hiddenAccessories.has(accessory.label)) {
+        for (const name of accessory.layers) hiddenAccessoryLayers.add(name);
+      }
+    }
+  };
+  input.addEventListener('change', update);
+  update();
+  item.append(input, ' ' + label);
+  section.querySelector('.row').appendChild(item);
+}
+if (CLUMPS) {
+  const gust = $('#gust');
+  gust.hidden = false;
+  gust.addEventListener('click', () => {
+    for (const spring of [...Object.values(SWAY), ...SWAY_INST]) {
+      const group = spring.g || spring;
+      spring.w += (group === SWAY.ahoge ? -1 : 1) * group.gain * USER.sway;
+    }
+  });
+}
 const BGS = ['room', 'dark', 'white', 'green', 'transparent'];
 const setBg = (v) => {
   if (!BGS.includes(v)) return;
@@ -3248,6 +3300,7 @@ $('#obsurl').addEventListener('click', () => {
   for (const ph of PHYS) if (Math.abs(ph.ug - 1) > 1e-6) put('uphys', ph.id, ph.ug);
   if (vowelsOut) { const vo = vowelsOut(); if (Object.keys(vo).length) set.vowels = vo; }
   const p = new URLSearchParams();
+  for (const label of hiddenAccessories) p.append('hideAccessory', label);
   p.set('model', MODEL_NAME); p.set('ui', '0'); p.set('bg', 'transparent');
   if (!showHair) p.set('hair', '0');
   if (mode === 'camera' || mode === 'demo') p.set('mode', mode);

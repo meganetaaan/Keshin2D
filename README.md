@@ -20,9 +20,9 @@
 
 パーツに分けた絵を WebGL2 でメッシュ変形して、顔の向き・視線・まばたき・表情・口・髪と飾りの揺れを、毎フレーム描きます。専用のモデリングソフトは要りません。動かすのに要るのは、Python とブラウザだけです。
 
-同梱の「クラゲちゃん」と「チワちゃん」のうち、チワちゃんは、キャラクターの絵 1 枚から、このリポジトリの道具と手順で、最後まで通して作ったモデルです。
+このフォークには五色かさね（`kasane`）、クラゲちゃん、チワちゃんを同梱しています。チワちゃんは、キャラクターの絵 1 枚から、このリポジトリの道具と手順で、最後まで通して作ったモデルです。
 
-**▶ ブラウザで試す: <https://rotejin.github.io/Keshin2D/>**（インストール不要。パネルの上の欄で、2 体を切り替えられます）
+**▶ 本家のデモをブラウザで試す: <https://rotejin.github.io/Keshin2D/>**（インストール不要。パネルの上の欄で、2 体を切り替えられます）
 
 ## 必要なもの
 
@@ -50,7 +50,7 @@
 ブラウザが開いて、クラゲちゃん（`kurage02`）が表示されます。Google Chrome があれば Chrome、無ければ既定のブラウザで開きます。
 開いた窓（黒い画面）が、表示用の小さなサーバーです。止めるときは、その窓で Ctrl+C を押すか、窓を閉じます。
 
-- **モデルの切り替え**: パネルのいちばん上の欄で選びます。最初からチワちゃんで開くときは `start.bat --model chiwa`（`./start.sh --model chiwa`）。
+- **モデルの切り替え**: パネルのいちばん上の欄で選びます。五色かさねで起動するには `python tools/serve.py --model kasane` を実行します。
 - 番号 8770 のポートを使います。使われていれば、空いている番号を探します（最大 20 個先まで）。`--port 番号` でも指定できます。
 - `index.html` をダブルクリックして直接開くと、動きません（ブラウザが、ファイルからの読み込みを止めるため）。必ず上の方法で開いてください。
 
@@ -67,17 +67,19 @@
 
 ## 同梱のモデル
 
+五色かさねの眼鏡と右肩のｽﾀｯｸﾁｬﾝは、個別に着脱できます。笑顔・驚き・困り顔・ウインクを選ぶと、肩に足を乗せたまま、ｽﾀｯｸﾁｬﾝの画面と首の傾きが変わります。[操作動画](partsgen/chars/kasane/verification/native-viewer.mp4) · [表情の比較](partsgen/chars/kasane/verification/native-expressions.jpg) · [制作素材と再生成手順](partsgen/chars/kasane/NOTES.md)
+
 | クラゲちゃん（`kurage02`） | チワちゃん（`chiwa`） |
 | --- | --- |
 | <img src="docs/images/kurage02.jpg" alt="クラゲちゃんの表情と向き" width="380"> | <img src="docs/images/chiwa.jpg" alt="チワちゃんの表情と向き" width="380"> |
 | 最初に開くモデル。傘（帽子）・髪飾り・胸のリボンが揺れます | アホ毛と、耳のピアスが揺れます |
 | `models/kurage02/` | `models/chiwa/` |
 
-`partsgen/chars/` に、2 体の設定（`char.json`）、画像生成への指示文（`prompts/`）、作ったとき・見直したときの記録（`NOTES.md`）も入っています。
+`partsgen/chars/` に、各モデルの設定（`char.json`）、画像生成への指示文（`prompts/`）、作ったとき・見直したときの記録（`NOTES.md`）も入っています。
 
 チワちゃんは、通す途中で、道具と手順書も直しながら作りました（記録: [partsgen/chars/chiwa/NOTES.md](partsgen/chars/chiwa/NOTES.md)）。
 
-同梱のモデルは、どちらも、プログラムと同じ MIT License です（[ライセンス](#ライセンス)）。
+クラゲちゃんとチワちゃんは、どちらも、プログラムと同じ MIT License です（[ライセンス](#ライセンス)）。
 
 ## 画面の操作
 
@@ -87,7 +89,7 @@
 
 | 操作 | 内容 |
 |---|---|
-| モデル | いちばん上の欄で、モデルを切り替えます（同梱の 2 体と、自分で作ったモデル） |
+| モデル | いちばん上の欄で、モデルを切り替えます（同梱モデルと、自分で作ったモデル） |
 | 動かし方 | マウス（カーソルの方を向く）・カメラ（Web カメラで、顔の動きに合わせる）・おまかせ（約 14 秒のひとり芝居を、くり返す）。「マウス」を押すと、表情も通常に戻ります |
 | マイクで口パク | 声に合わせて口を動かします。声の母音（あいうえお）で口の形も変わります。右に、音の大きさが出ます |
 | 口パクデモ | 音を出さずに、話している口を見せます |
@@ -186,12 +188,12 @@ http://127.0.0.1:8770/index.html?model=kurage02&ui=0&bg=transparent
 | `index.html`、`js/avatar.js` | ビューアとエンジン |
 | `js/keyshape.js` | 目と口を、描いた絵（キーの形）の変形で動かす |
 | `js/lipsync.js` | マイクの口パク（音の大きさと母音） |
-| `models/<名前>/` | モデル（`model.json` と `parts/*.png`）。同梱は `kurage02` と `chiwa` |
+| `models/<名前>/` | モデル（`model.json` と `parts/*.png`）。同梱は `kurage02`・`chiwa`・`kasane` |
 | `models/index.json` | パネルの「モデルを選ぶ欄」に出すモデルの一覧（`tools/serve.py` で開くと、自分で作ったモデルも自動で足されます） |
 | `tools/serve.py` | 表示用のサーバー（`start.bat`・`start.sh` が使う） |
 | `tools/check_repo.py` | リポジトリの中身が、そろっているかの検査 |
 | `vendor/mediapipe/` | Web カメラの顔の追跡（MediaPipe Tasks Vision 0.10.14 と Face Landmarker のモデル。`SHASUMS256.txt` に、取ってきたときのチェックサム） |
-| `partsgen/` | 新しいキャラを作る道具と手順書。`partsgen/chars/` に、同梱の 2 体の設定・指示文・記録 |
+| `partsgen/` | 新しいキャラを作る道具と手順書。`partsgen/chars/` に、同梱モデルの設定・指示文・記録 |
 | `docs/images/` | この説明に使っている絵 |
 
 サーバーを使わずに、ファイルを置くだけの場所（GitHub Pages など）でも動きます。その場合、モデルを選ぶ欄に出るのは、`models/index.json` に書いたモデルです。
@@ -266,7 +268,7 @@ Python が入っていないか、古い版です。<https://www.python.org/down
 
 ## ライセンス
 
-- [MIT License](LICENSE)。プログラム（`js/`・`tools/`・`partsgen/` ほか）も、同梱のモデル `kurage02`・`chiwa`（`models/` の絵と `model.json`）と `docs/images/` の絵も、同じ MIT です（`vendor/mediapipe/` に同梱した MediaPipe だけは、Apache License 2.0）。同梱のモデルを、自分のアバターとして使う・改変する・配信や営利に使うことも、MIT の条件（著作権表示とライセンス文を残す）で自由です。
+- [MIT License](LICENSE)。プログラム（`js/`・`tools/`・`partsgen/` ほか）も、同梱のモデル `kurage02`・`chiwa`（`models/` の絵と `model.json`）と `docs/images/` の絵も、同じ MIT です（`vendor/mediapipe/` に同梱した MediaPipe だけは、Apache License 2.0）。この 2 体を、自分のアバターとして使う・改変する・配信や営利に使うことも、MIT の条件（著作権表示とライセンス文を残す）で自由です。
 - 使わせてもらっている物と、そのライセンス: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 自分の絵から作ったキャラクターは、あなたのものです（元の絵の権利と、画像生成サービスの規約に従ってください）。

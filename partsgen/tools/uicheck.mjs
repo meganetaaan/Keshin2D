@@ -268,6 +268,15 @@ try {
 
   // ================= OBS 用の URL =================
   await press(byText('#presets button', 'おちついた'));   // 値を変えてから作る（URL に入るか）
+  const accessories = JSON.parse(await readFile(path.join(ROOT, 'models', model, 'model.json'), 'utf8')).accessories || [];
+  const accessoryState = () => ev("[...document.querySelectorAll('#accessories label')].map(l => [l.textContent.trim(), l.querySelector('input').checked])");
+  const expectedAccessories = accessories.map(a => [a.label, true]);
+  say(JSON.stringify(await accessoryState()) === JSON.stringify(expectedAccessories) && await ev("document.querySelector('#accessories').hidden") === !accessories.length,
+    'アクセサリー欄にモデルの装備が並び、装備のないモデルでは欄が隠れる');
+  if (accessories.length) {
+    await press(q1('#accessories input'));
+    expectedAccessories[0][1] = false;
+  }
   await press(q1('#obsurl'), 400);
   const obs = await ev(`${q1('#obsbox')}?.value || ''`);
   let obsSet = null; try { obsSet = JSON.parse(new URL(obs).searchParams.get('set') || 'null'); } catch (e) { /* 下で NG になる */ }
@@ -300,6 +309,7 @@ try {
     const pure = await ev(`document.body.classList.contains('noui') && !${q1('#ui')}.getClientRects().length && !${q1('#showui')}.getClientRects().length && document.body.classList.contains('bg-transparent')`);
     const got = await ev(`+document.querySelector('#p_feel > label.sl input').value`);
     await shot('17_obs_view');
+    if (accessories.length) say(JSON.stringify(await accessoryState()) === JSON.stringify(expectedAccessories), 'OBS 用の URL で、外した装備だけがオフになる');
     say(r2 && pure && Math.abs(got - 0.5) < 1e-6, `OBS 用の URL を開くと、パネルも「出す」ボタンも出ず、背景は透過で、好みの値が渡っている（髪と飾りの揺れ = ${got}）`);
   }
   // ================= モデルを選ぶ欄: 一覧（models/index.json）のモデルが出て、選ぶと、そのモデルで開き直す

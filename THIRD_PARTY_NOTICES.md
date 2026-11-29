@@ -6,6 +6,13 @@ Everything in this repository other than the items listed below is under the MIT
 
 ## このリポジトリに入っている物 / Included in this repository
 
+### 五色かさね / Kasane artwork
+
+このフォークには、提供された五色かさねの元絵、ｽﾀｯｸﾁｬﾝの参考写真、それらをもとに制作したモデル画像を収録しています。これらの画像について、提供時に個別のライセンスは指定されていません。
+
+The reference illustration, Stack-chan photograph and model artwork based on them were supplied or produced for this fork. No separate artwork license was supplied for these images.
+
+
 ### PuruPuru PNGTuber（瞳のぷるん）
 
 - 元: https://github.com/rotejin/PuruPuruPNGTuber （Copyright 2026 masa）

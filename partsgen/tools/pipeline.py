@@ -399,8 +399,7 @@ def face(o):
     print("確認: %s の eyeL_sheet.png・eyeR_sheet.png、%s の各パーツ" % (ed, fd))
 
 
-def model(o):
-    name = (o.args[0] if o.args else o.char)
+def standard_model_inputs(o):
     nohair, front, back = need(o, "01_base_nohair"), need(o, "03_front_hair"), need(o, "04_back_hair")
     opt = lambda stem: (os.path.join(o.work, stem + "_3x.png") if os.path.isfile(os.path.join(o.work, stem + "_3x.png")) else "none")
     env = dict(os.environ)
@@ -440,9 +439,20 @@ def model(o):
     hl = os.path.join(o.work, "hair", "locks", "hair_locks.json")          # 毛束に分けた髪（hairlocks.py の出力）があれば使う
     if os.path.isfile(hl) and (o.conf.get("hair_locks", True)):
         env["HAIR_LOCKS"] = hl; used.append("hair_locks")
+    command = PY + ["-X", "utf8", os.path.join(HERE, "build2.py"), nohair, front, back, opt("05_twintails"), opt("06_mouth_open"), os.path.join(o.work, "face")]
+    return command, env, used
+
+
+def model(o):
+    name = o.args[0] if o.args else o.char
+    if o.conf.get("model_builder") is True:
+        command = PY + ["-X", "utf8", os.path.join(o.chardir, "build_model.py")]
+        env, used = os.environ, ["build_model.py"]
+    else:
+        command, env, used = standard_model_inputs(o)
     outd = os.path.join(o.work, "model_out")
     shutil.rmtree(outd, ignore_errors=True); os.makedirs(outd)
-    rc, out = run(PY + ["-X", "utf8", os.path.join(HERE, "build2.py"), nohair, front, back, opt("05_twintails"), opt("06_mouth_open"), os.path.join(o.work, "face"), outd], env=env)
+    rc, out = run(command + [outd], env=env)
     open(os.path.join(o.work, "model_out.log"), "w", encoding="utf-8").write(out)
     if rc or not os.path.isfile(os.path.join(outd, "model.json")):
         print(out.strip()[-1500:])
@@ -460,7 +470,8 @@ def model(o):
     for l in out.splitlines():
         if l.startswith(("head ratio", "scale", "face y0", "iris", "neckdown", "extras")):
             print("  " + l)
-    print("重ねた絵: " + os.path.join(outd, "_composite.png"))
+    if os.path.isfile(os.path.join(outd, "_composite.png")):
+        print("重ねた絵: " + os.path.join(outd, "_composite.png"))
 
 
 def shots(o):

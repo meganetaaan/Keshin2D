@@ -1,0 +1,166 @@
+{
+  "model_builder": true,
+  "name": "五色かさね",
+  "size": [
+    3000,
+    6000
+  ],
+  "yMax": 2155,
+  "view": {
+    "cx": 1500,
+    "cy": 1035.0,
+    "zoom": 0.9217391304347826,
+    "minHalfWidth": 880
+  },
+  "fit": {
+    "s": 2.0,
+    "ox": 182,
+    "oy": -187
+  },
+  "neck": {
+    "complete": true
+  },
+  "rigidPins": {
+    "眼鏡": {
+      "anchor": [
+        1500.0,
+        783.0
+      ],
+      "surf": "side",
+      "z": 0.82,
+      "zx": 0
+    }
+  },
+  "expr": {
+    "笑顔": {
+      "eyeSmile": 1,
+      "eyeMul": 0,
+      "browY": 0.34,
+      "browAngle": -0.18,
+      "browForm": 0.35,
+      "mouth": {
+        "smile": 1
+      },
+      "diffs": [
+        "相棒の笑顔"
+      ]
+    },
+    "驚き": {
+      "eyeMul": 1.2,
+      "irisSize": -0.95,
+      "browY": 0.95,
+      "browForm": 0.6,
+      "mouth": {
+        "round": 1
+      },
+      "diffs": [
+        "相棒の驚き"
+      ]
+    },
+    "困り顔": {
+      "eyeMul": 0.76,
+      "browY": 0.14,
+      "browAngle": -1,
+      "browForm": -0.35,
+      "mouth": {
+        "frown": 1
+      },
+      "diffs": [
+        "相棒の困り顔"
+      ]
+    },
+    "ウインク": {
+      "eyeMulR": 0,
+      "eyeSmile": 1,
+      "browY": 0.23,
+      "browForm": 0.15,
+      "mouth": {
+        "smirk": 1
+      },
+      "diffs": [
+        "相棒のウインク"
+      ]
+    }
+  },
+  "physics": [
+    {
+      "id": "companionNeck",
+      "type": "rigid",
+      "attach": "body",
+      "layers": [
+        "相棒の頭",
+        "相棒の笑顔",
+        "相棒の驚き",
+        "相棒の困り顔",
+        "相棒のウインク"
+      ],
+      "pivot": [
+        0.5316455696202531,
+        0.7235294117647059
+      ],
+      "k": 92,
+      "c": 16,
+      "gain": 0.15,
+      "max": 0.14,
+      "expr": {
+        "笑顔": 4,
+        "驚き": -3,
+        "困り顔": -7,
+        "ウインク": 6
+      }
+    }
+  ],
+  "params": {
+    "browShow": 0,
+    "mouthWidth": 1,
+    "mouthForm": 0
+  },
+  "tune": {
+    "depth": 0.75,
+    "sway": 0.68,
+    "yawMax": 23,
+    "upMax": 16,
+    "downMax": 17,
+    "bodyMove": 0.4,
+    "solid": 0.8,
+    "faceFit": 0.9,
+    "mouthFit": 1,
+    "lash": 0.55,
+    "link": 0.3
+  },
+  "mouthKeySharp": 2,
+  "accessories": [
+    {
+      "label": "眼鏡",
+      "layers": [
+        "眼鏡"
+      ]
+    },
+    {
+      "label": "肩のｽﾀｯｸﾁｬﾝ",
+      "layers": [
+        "肩の接地影",
+        "相棒の台座",
+        "相棒の頭",
+        "相棒の笑顔",
+        "相棒の驚き",
+        "相棒の困り顔",
+        "相棒のウインク"
+      ]
+    }
+  ],
+  "keyMouth": {
+    "mixOpenWithExpression": true
+  },
+  "demoExpressions": {
+    "にこ": "笑顔",
+    "キラキラ": "驚き",
+    "照れ": "困り顔",
+    "てへ": "ウインク",
+    "青ざめ": "驚き",
+    "怒り": "困り顔",
+    "ハート": "笑顔",
+    "ω": "ウインク",
+    "ぐるぐる": "驚き"
+  }
+}
