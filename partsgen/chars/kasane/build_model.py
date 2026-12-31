@@ -1,6 +1,7 @@
 """Assemble registered source textures into the Keshin2D canonical coordinate system."""
 import json
 import math
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -96,6 +97,53 @@ def make_face(layer, textures):
 
 def midpoint(layer):
     return [layer["x"] + layer["w"] / 2, layer["y"] + layer["h"] / 2]
+
+
+def apply_lashes(parts, layers, curves, eye_keys, scale):
+    # Keep the original white and iris guides. The open and closed art has
+    # 24 pixels of padding at the outer corner and 12 above the lid.
+    for side, image_side in (("L", "R"), ("R", "L")):
+        for key, stem in (("open", "upperLash"), ("closed", "closed"),
+                          ("smileClosed", "smileClosed")):
+            filename = stem + image_side + ".png"
+            source = HERE / "lashes" / filename
+            shutil.copyfile(source, parts / filename)
+            with Image.open(source) as image:
+                alpha = image.getchannel("A")
+            matches = [layer for layer in layers if layer["src"] == filename]
+            for layer in matches:
+                if key != "smileClosed":
+                    if image_side == "L":
+                        layer["x"] -= round(24 * scale)
+                    layer["y"] -= round(12 * scale)
+                    layer["w"] += round(24 * scale)
+                    layer["h"] += round(20 * scale)
+            layer = matches[0]
+            lid = eye_keys[side][key]
+            start = curves["eye" + side]["xa"] - layer["x"]
+            for i, old_top in enumerate(lid["T"]):
+                x = math.floor((start + i) / scale)
+                if not 0 <= x < alpha.width:
+                    continue
+                ys = [y for y in range(alpha.height) if alpha.getpixel((x, y)) >= 110]
+                if not ys:
+                    continue
+                top = layer["y"] + round(scale * ys[0])
+                if key == "open":
+                    lid["T"][i] = min(old_top, top)
+                else:
+                    lid["T"][i] = top
+                    lid["B"][i] = lid["L"][i] = layer["y"] + round(scale * (ys[-1] + 1))
+
+
+    # The tips extend past the opaque pixels. Preserve the fitted inner
+    # corner guides there, including the one-pixel offset of upperLashR.
+    eye_keys["L"]["open"]["T"][6:8] = [749, 749]
+    for side, start in (("L", 0), ("R", 182)):
+        closed = eye_keys[side]["closed"]
+        closed["T"][start:start + 2] = [785, 785]
+        for edge in ("B", "L"):
+            closed[edge][start:start + 2] = [787, 787]
 
 
 def build(folder):
@@ -209,6 +257,7 @@ def build(folder):
         if name != "下唇線":
             alias.update(src=empty_name, w=2, h=2)
         layers.append(alias)
+    apply_lashes(parts, layers, curves, eye_keys, scale)
     model = {**settings, "hairClumps": clumps, "keyMouth": {**settings["keyMouth"], "keys": mouth_keys},
              "keyEye": eye_keys, "curves": curves, "layers": layers}
     (folder / "model.json").write_text(json.dumps(model, ensure_ascii=False,

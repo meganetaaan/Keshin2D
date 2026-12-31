@@ -7,9 +7,9 @@
   ],
   "yMax": 2155,
   "view": {
-    "cx": 1500,
-    "cy": 1035.0,
-    "zoom": 0.9217391304347826,
+    "cx": 1490,
+    "cy": 961,
+    "zoom": 0.92,
     "minHalfWidth": 880
   },
   "fit": {
@@ -115,12 +115,20 @@
     "mouthWidth": 1,
     "mouthForm": 0
   },
+  "keyEyeSeal": true,
+  "keyEyeWhiteFade": [0, 0.001],
+  "motionDefaults": {
+    "sway": 0.5,
+    "body": 0.6,
+    "puru": 0.3
+  },
   "tune": {
     "depth": 0.75,
     "sway": 0.68,
-    "yawMax": 23,
-    "upMax": 16,
-    "downMax": 17,
+    "yawMax": 7,
+    "upMax": 6.5,
+    "downMax": 7.5,
+    "rollMax": 10,
     "bodyMove": 0.4,
     "solid": 0.8,
     "faceFit": 0.9,

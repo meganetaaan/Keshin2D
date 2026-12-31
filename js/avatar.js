@@ -888,7 +888,11 @@ function makeEye(c) {
     const i = clamp(Math.round(x - e.xa), 0, n - 1);
     const Uy = e.U[i], Ly = e.L[i];
     const t = e.ke ? clamp((y - Uy) / Math.max(Ly - Uy, 1), 0, 1) : sstep(0, 1, (y - Uy) / Math.max(Ly - Uy, 24));
-    return lerp(e.Ut[i] - Uy, e.Lt[i] - Ly, t);
+    const shift = lerp(e.Ut[i] - Uy, e.Lt[i] - Ly, t);
+    if (model.keyEyeSeal && e.ke && e.ke.apert < 0.35) {
+      return lerp(clamp(y + shift, e.Ut[i], e.Lt[i]) - y, shift, sstep(0.16, 0.35, e.ke.apert));
+    }
+    return shift;
   };
   return e;
 }
@@ -4526,6 +4530,10 @@ for (const t of TUNE) tune[t.key] = urlNum('tune', t.key, tune[t.key], t.min, t.
 const saveTune = () => { try { localStorage.setItem(TUNE_KEY, JSON.stringify(tune)); } catch (e) { /* 保存できなくても動作は続ける */ } };
 const PREF_RESETS = [];   // 「好みを全部もとに戻す」が呼ぶ、項目ごとの戻し方
 // ---- 好みに合わせる: 動きの好み（揺れ・体・瞳）。キャラの初期の動きに対する割合で決める。値はモデルごとにブラウザへ保存する
+for (const u of USER_ITEMS) {
+  const value = model.motionDefaults?.[u.key];
+  if (Number.isFinite(value)) USER[u.key] = u.def = clamp(value, u.min, u.max);
+}
 const USER_KEY = MODEL_NAME + '.user.v1';
 try {
   const saved = JSON.parse(localStorage.getItem(USER_KEY) || '{}');
@@ -4550,10 +4558,10 @@ const saveUser = () => { try { const o = Object.assign({ phys: {} }, USER); for 
   for (const u of USER_ITEMS) u.fmt = pct;
   buildSliders(root, USER_ITEMS, USER, () => { saveUser(); mark(); });
   for (const u of USER_ITEMS) u.input.addEventListener('change', previewMotion);   // つまみを離したとき
-  const note = document.createElement('div'); note.className = 'hint'; note.textContent = '100% が、このキャラの初期の動きです。値を変えると、ためしに顔を振って見せます（揺れ方の違いは、動いたときに見えます）。';
+  const note = document.createElement('div'); note.className = 'hint'; note.textContent = '100% は動きの基準です。値を変えると、ためしに顔を振って見せます（揺れ方の違いは、動いたときに見えます）。';
   root.appendChild(note);
   mark();
-  PREF_RESETS.push(() => setAll(PRESETS[1][1]));
+  PREF_RESETS.push(() => setAll(Object.fromEntries(USER_ITEMS.map(u => [u.key, u.def]))));
   // このキャラの飾り（model.json の physics。キャラごとに、数も名前も違う）を、1 つずつ決められる。無いキャラには、この欄そのものを出さない
   if (PHYS.length) {
     const tg = document.createElement('button'); tg.id = 'physuser'; tg.className = 'ghost'; tg.style.marginTop = '4px';
@@ -4640,6 +4648,7 @@ const saveHair = () => { try { const o = {}; for (const u of HAIR_ITEMS) o[u.key
   }
   root.appendChild(grid);
   const LIMITS = TUNE.slice(0, 4);   // 左右・上・下・かしげの上限
+  for (const t of LIMITS) t.fmt = String;
   buildSliders(root, LIMITS, tune, saveTune);
   const back = document.createElement('button');
   back.id = 'dirback'; back.textContent = '止めるのをやめる'; back.style.marginTop = '6px';
