@@ -154,6 +154,14 @@ export function setupKeyShapes(env) {
         e.Lt[i] = Math.max(Lw[i] + Math.min(1.5, hgt), e.Ut[i]);
       }
       ke.apert = ap / Math.max(ap0, 1);
+      if (model.keyEyeSeal && ke.apert < 0.24) {
+        // Bring the white and iris mask inside the lash before the last blink frame.
+        const seal = 1 - sstep(0.035, 0.24, ke.apert);
+        for (let j = 0; j < n; j++) {
+          const margin = seal * (9 + 0.68 * (B[j] - T[j]));
+          e.Lt[j] = Math.max(e.Ut[j], e.Lt[j] - margin);
+        }
+      }
       ke.apertLid = apL / Math.max(ap0, 1);   // 細め目を入れる前の開き（目尻の線の消え方に使う。細めが 0 なら apert と同じ）
       // --- 絵の重み（足して 1）。2 枚の絵を半々に溶かすと、帯から上へ出る毛（絵ごとに位置が違う）が、二重に薄く見える。
       // 線は、なめらかに動かしたまま、**絵は、いつも 1 枚だけ**にして、切り替わる所の短い間（XF）だけ、重ねて入れ替える。
